@@ -5,7 +5,7 @@ import { App } from './app';
 import { routes } from './app.routes';
 import { CareStateService } from './core/services/care-state.service';
 
-describe('August Care Angular RPM App', () => {
+describe('Hearts on A Scale Angular RPM App', () => {
   beforeEach(async () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
@@ -14,9 +14,16 @@ describe('August Care Angular RPM App', () => {
     }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('should create the app with Hearts on A Scale branding and logo', () => {
     const fixture = TestBed.createComponent(App);
+    const care = TestBed.inject(CareStateService);
+    care.login('patient');
+    fixture.detectChanges();
+
     expect(fixture.componentInstance).toBeTruthy();
+    expect(fixture.nativeElement.textContent).toContain('Hearts on A Scale');
+    const logoImg = fixture.nativeElement.querySelector('header img[alt="Hearts on A Scale logo"]') as HTMLImageElement | null;
+    expect(logoImg?.getAttribute('src')).toBe('media/images/heart-on-a-scale-logo.jpg');
   });
 
   it('should default to normal weight and trigger red dashboard state on >2 lbs fluid gain', () => {

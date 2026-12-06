@@ -51,6 +51,7 @@ jobs:
             dist/august-care-angular/browser/index.html \
             dist/august-care-angular/browser/favicon.ico \
             dist/august-care-angular/browser/media/images/mascot.jpg \
+            dist/august-care-angular/browser/media/images/heart-on-a-scale-logo.jpg \
             dist/august-care-angular/browser/media/videos/mascot-loader.mp4 \
             dist/august-care-angular/browser/media/videos/hospital-bg.mp4 \
             dist/august-care-angular/browser/media/videos/clinic-bg.mp4 \

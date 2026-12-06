@@ -27,7 +27,10 @@ import { CareStateService } from '../../../core/services/care-state.service';
         </div>
 
         <div class="space-y-1">
-          <div class="text-xs font-bold uppercase tracking-widest text-august-forest">August Care</div>
+          <div class="inline-flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-widest text-august-forest">
+            <img src="media/images/heart-on-a-scale-logo.jpg" alt="" class="w-4 h-4 object-contain rounded" />
+            <span>Hearts on A Scale</span>
+          </div>
           <p class="text-base font-serif font-medium text-august-dark">{{ care.tabLoadingLabel() }}</p>
         </div>
 

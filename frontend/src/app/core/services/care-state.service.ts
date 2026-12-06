@@ -53,7 +53,7 @@ const DEFAULT_PERSISTED: PersistedState = {
   patient: {
     name: 'Robert Davis',
     dob: '1958-04-14',
-    email: 'robert.davis@patient.august.health',
+    email: 'robert.davis@patient.heartsonascale.health',
     heightInches: 70,
     baselineWeight: 172.0,
     startWeightLbs: 176.0,

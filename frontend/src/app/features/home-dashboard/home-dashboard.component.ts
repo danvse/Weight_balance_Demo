@@ -522,78 +522,8 @@ import { WeightTrendChartComponent } from '../../shared/components/weight-trend-
           </div>
         </div>
 
-        <!-- Right Column (5 cols): Weight Loss Goal Gauge, Statistics 2x2, 7-Day Check-In, Block 2 & Block 3 -->
+        <!-- Right Column (5 cols): Statistics 2x2, 7-Day Check-In, Updates from Prescriber -->
         <div class="lg:col-span-5 space-y-6">
-          <!-- Weight Loss Goal Semi-Circular Gauge Card -->
-          <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-august-border shadow-sm space-y-4">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-base font-bold text-august-dark">Target Dry Weight Progress</h3>
-                <p class="text-xs text-august-warmGray">
-                  Started at {{ care.formatWeight(goal().startWeight) }} • Target {{ care.formatWeight(goal().goalWeight) }}
-                </p>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">{{ goal().percent }}%</span>
-            </div>
-
-            <!-- Semi-Circular SVG Gauge -->
-            <div class="flex flex-col items-center pt-1">
-              <div class="relative w-56 h-32 flex items-end justify-center">
-                <svg viewBox="0 0 180 105" class="w-full h-full overflow-visible" aria-hidden="true">
-                  <!-- Background Arc -->
-                  <path
-                    d="M 20 90 A 70 70 0 0 1 160 90"
-                    fill="none"
-                    stroke="#ECE9DF"
-                    stroke-width="14"
-                    stroke-linecap="round"
-                  />
-                  <!-- Active Progress Arc (total length ~220) -->
-                  <path
-                    d="M 20 90 A 70 70 0 0 1 160 90"
-                    fill="none"
-                    [attr.stroke]="metrics().isConcerning ? '#E11D48' : '#5B4CE6'"
-                    stroke-width="14"
-                    stroke-linecap="round"
-                    stroke-dasharray="220"
-                    [attr.stroke-dashoffset]="goal().arcDashOffset"
-                    class="transition-all duration-500"
-                  />
-                </svg>
-                <div class="absolute bottom-2 text-center">
-                  <div class="text-3xl font-serif font-bold text-august-dark leading-none">
-                    {{ care.convertWeight(goal().currentWeight).toFixed(1) }}
-                  </div>
-                  <div class="text-[11px] font-semibold text-august-warmGray mt-1">
-                    {{ care.convertWeight(goal().leftLbs).toFixed(1) }} {{ care.weightUnit() }} left to goal
-                  </div>
-                </div>
-              </div>
-
-              <div class="w-full flex justify-between text-[11px] font-bold text-august-warmGray px-4 pt-1">
-                <span>Start: {{ care.formatWeight(goal().startWeight) }}</span>
-                <span>Goal: {{ care.formatWeight(goal().goalWeight) }}</span>
-              </div>
-            </div>
-
-            <div
-              [class]="goal().onTrack && !vitals().isHypotensive
-                ? 'p-3 rounded-2xl bg-cyan-50 border border-cyan-100 text-xs text-cyan-900 font-semibold flex items-center gap-2'
-                : 'p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-900 font-semibold flex items-center gap-2'"
-            >
-              <app-icon [name]="goal().onTrack && !vitals().isHypotensive ? 'checkSeal' : 'alertSiren'" iconClass="w-4 h-4 shrink-0" />
-              <span>
-                @if (vitals().isHypotensive) {
-                  Weight reduction alongside low BP ({{ vitals().latest.systolicBp }}/{{ vitals().latest.diastolicBp }}) — check hydration with {{ care.prescriberShortName() }}.
-                } @else if (goal().onTrack) {
-                  On target: down {{ care.formatWeight(goal().lostLbs) }} toward your dry weight goal.
-                } @else {
-                  Fluid gain alert active—check in with {{ care.prescriberShortName() }} before adjusting your goal.
-                }
-              </span>
-            </div>
-          </div>
-
           <!-- Statistics 2x2 Pastel Mini-Grid (Wake Sync, Sleep, Fluid Intake, Habits) -->
           <div class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-6 border border-august-border shadow-sm space-y-3.5">
             <div class="flex items-center justify-between">

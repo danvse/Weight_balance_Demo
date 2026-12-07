@@ -31,29 +31,29 @@
 
   <div class="relative z-10 min-h-screen flex flex-col">
     <!-- Top Header -->
-    <header class="alert-surface-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-august-border px-4 lg:px-8 py-3 flex items-center justify-between shadow-xs transition-colors">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-white border border-august-border p-0.5 flex items-center justify-center shadow-xs overflow-hidden shrink-0">
+    <header class="alert-surface-header sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-august-border px-4 lg:px-8 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 shadow-xs transition-colors">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white border border-august-border p-1 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
           <img src="media/images/heart-on-a-scale-logo.jpg" alt="Hearts on A Scale logo" class="w-full h-full object-contain rounded-xl" />
         </div>
-        <div>
+        <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="text-base font-serif font-bold text-august-dark tracking-tight">Hearts on A Scale</span>
-            <span class="px-2 py-0.5 rounded-full bg-august-sage text-august-forest text-[10px] font-bold uppercase tracking-wider">RPM</span>
+            <span class="text-lg sm:text-xl font-serif font-bold text-august-dark tracking-tight whitespace-nowrap">Hearts on A Scale</span>
+            <span class="px-2 py-0.5 rounded-full bg-august-sage text-august-forest text-[10px] font-bold uppercase tracking-wider shrink-0">RPM</span>
           </div>
-          <p class="text-[11px] text-august-warmGray hidden sm:block">Smart Mattress Weight &amp; Symptom Portal</p>
+          <p class="text-[11px] sm:text-xs text-august-warmGray hidden sm:block">Smart Mattress Weight &amp; Symptom Portal</p>
         </div>
       </div>
 
       <!-- Center Hardware Status Pill -->
-      <div class="hidden xl:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-august-ivory border border-august-border text-xs text-august-dark font-medium">
+      <div class="hidden xl:flex items-center gap-2 px-4 py-2 rounded-full bg-august-ivory border border-august-border text-xs text-august-dark font-medium">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
         <app-icon name="mattressScale" iconClass="w-4 h-4 text-august-forest" />
         <span>Mattress Sensor Online ({{ care.patient().serialNumber }})</span>
       </div>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto flex-wrap">
         <div class="bg-august-ivory p-1 rounded-xl border border-august-border flex text-xs">
           <button
             type="button"
@@ -154,21 +154,21 @@
             </div>
           </div>
 
-          <nav aria-label="Primary Pages" class="hidden md:flex bg-august-ivory p-1.5 rounded-2xl border border-august-border text-xs">
+          <nav aria-label="Primary Pages" class="hidden md:flex bg-august-ivory p-2 rounded-2xl border border-august-border text-sm">
             <a
               routerLink="/home"
               routerLinkActive="bg-white text-august-forest shadow-xs font-bold"
-              class="px-4 py-2 rounded-xl text-august-warmGray hover:text-august-dark flex items-center gap-2 font-semibold transition"
+              class="px-5 py-2.5 rounded-xl text-august-warmGray hover:text-august-dark flex items-center gap-2 font-semibold transition"
             >
-              <app-icon name="dashboard" iconClass="w-4 h-4" />
+              <app-icon name="dashboard" iconClass="w-5 h-5" />
               <span>Home</span>
             </a>
             <a
               routerLink="/chat"
               routerLinkActive="bg-white text-august-forest shadow-xs font-bold"
-              class="px-4 py-2 rounded-xl text-august-warmGray hover:text-august-dark flex items-center gap-2 font-semibold transition relative"
+              class="px-5 py-2.5 rounded-xl text-august-warmGray hover:text-august-dark flex items-center gap-2 font-semibold transition relative"
             >
-              <app-icon name="chat" iconClass="w-4 h-4" />
+              <app-icon name="chat" iconClass="w-5 h-5" />
               <span>Prescriber Chat</span>
               @if (care.unreadChatCount() > 0) {
                 <span class="w-2 h-2 rounded-full bg-red-600"></span>
@@ -177,9 +177,9 @@
             <a
               routerLink="/profile"
               routerLinkActive="bg-white text-august-forest shadow-xs font-bold"
-              class="px-4 py-2 rounded-xl text-august-warmGray hover:text-august-dark flex items-center gap-2 font-semibold transition"
+              class="px-5 py-2.5 rounded-xl text-august-warmGray hover:text-august-dark flex items-center gap-2 font-semibold transition"
             >
-              <app-icon name="profile" iconClass="w-4 h-4" />
+              <app-icon name="profile" iconClass="w-5 h-5" />
               <span>Profile</span>
             </a>
           </nav>

@@ -23,7 +23,7 @@ import { HospitalBgComponent } from '../../shared/components/hospital-bg/hospita
           <!-- Compact Brand Header with Mascot -->
           <div class="flex items-center justify-between mb-6">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-2xl bg-white border border-august-border p-0.5 flex items-center justify-center shadow-xs overflow-hidden shrink-0">
+              <div class="w-14 h-14 rounded-2xl bg-white border border-august-border p-1 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
                 <img src="media/images/heart-on-a-scale-logo.jpg" alt="Hearts on A Scale logo" class="w-full h-full object-contain rounded-xl" />
               </div>
               <div>

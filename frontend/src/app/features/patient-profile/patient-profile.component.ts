@@ -12,8 +12,8 @@ import { CustomIconComponent } from '../../shared/components/custom-icon/custom-
       <form (ngSubmit)="saveProfile()" class="space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-3xl border border-august-border shadow-sm">
           <div>
-            <h2 class="text-2xl font-serif text-august-dark font-medium">Patient Profile &amp; Health Goals</h2>
-            <p class="text-xs text-august-warmGray">Edit your age, height (for BMI), weight loss goal, baseline dry weight, and diuretics.</p>
+            <h2 class="text-2xl font-serif text-august-dark font-medium">Patient Profile &amp; Baseline Settings</h2>
+            <p class="text-xs text-august-warmGray">Edit your age, height (for BMI), dry baseline weight, fluid limit, and diuretics.</p>
           </div>
           <button
             type="submit"
@@ -65,11 +65,11 @@ import { CustomIconComponent } from '../../shared/components/custom-icon/custom-
             </div>
           </div>
 
-          <!-- Weight Goals, Baseline & Last Visit -->
+          <!-- Baseline Weight & Visit Dates -->
           <div class="bg-white/95 backdrop-blur-md rounded-3xl p-6 border border-august-border shadow-sm space-y-4">
             <div class="flex items-center gap-2.5 pb-2 border-b border-august-border">
               <app-icon name="calendarVisit" iconClass="w-5 h-5 text-august-forest" />
-              <h3 class="text-sm font-bold text-august-dark uppercase tracking-wider">Weight Goal, Baseline &amp; Visit</h3>
+              <h3 class="text-sm font-bold text-august-dark uppercase tracking-wider">Baseline Weight, Fluid Limit &amp; Visit</h3>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>

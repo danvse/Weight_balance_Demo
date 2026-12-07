@@ -134,7 +134,7 @@ import { WeightTrendChartComponent } from '../../shared/components/weight-trend-
                 KG
               </button>
             </div>
-            <a routerLink="/profile" class="text-xs font-bold text-august-forest hover:underline px-2">Edit Height &amp; Goal</a>
+            <a routerLink="/profile" class="text-xs font-bold text-august-forest hover:underline px-2">Edit Height &amp; Baseline</a>
           </div>
         </div>
 
@@ -152,15 +152,15 @@ import { WeightTrendChartComponent } from '../../shared/components/weight-trend-
             </div>
           </div>
 
-          <!-- Tile 2: Weight Loss Goal -->
+          <!-- Tile 2: Baseline Weight -->
           <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md relative overflow-hidden">
-            <div class="text-[11px] font-semibold text-indigo-100 uppercase tracking-wider">Goal Weight</div>
+            <div class="text-[11px] font-semibold text-indigo-100 uppercase tracking-wider">Baseline Weight</div>
             <div class="flex items-baseline gap-1 pt-1.5">
-              <span class="text-3xl font-bold tracking-tight">{{ care.convertWeight(goal().goalWeight).toFixed(1) }}</span>
+              <span class="text-3xl font-bold tracking-tight">{{ care.convertWeight(metrics().baseline).toFixed(1) }}</span>
               <span class="text-xs font-semibold text-indigo-100">{{ care.weightUnit() }}</span>
             </div>
             <div class="text-[11px] text-indigo-100 mt-2 font-medium">
-              {{ care.convertWeight(goal().leftLbs).toFixed(1) }} {{ care.weightUnit() }} left to goal
+              {{ formatUnitDelta(metrics().baselineDelta) }} vs. baseline
             </div>
           </div>
 
@@ -873,7 +873,6 @@ export class HomeDashboardComponent {
   readonly care = inject(CareStateService);
   readonly metrics = this.care.clinicalMetrics;
   readonly bmi = this.care.bmiInfo;
-  readonly goal = this.care.goalProgress;
   readonly trends = this.care.trendStats;
   readonly adherence = this.care.adherenceSummary;
   readonly vitals = this.care.vitalsStatus;

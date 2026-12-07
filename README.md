@@ -1,4 +1,4 @@
-# Weight Balance Demo — Hearts on A Scale RPM
+# Weight Balance Demo — Heart on a Scale RPM
 
 Interactive Angular 22 remote patient monitoring (RPM) & target dry weight portal for patients, doctors, and prescribers connected to a nocturnal mattress scale, morning vitals, and daily medication checklist.
 

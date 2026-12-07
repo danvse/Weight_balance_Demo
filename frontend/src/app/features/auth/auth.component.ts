@@ -24,15 +24,15 @@ import { HospitalBgComponent } from '../../shared/components/hospital-bg/hospita
           <div class="flex items-center justify-between mb-6">
             <div class="flex items-center gap-3">
               <div class="w-14 h-14 rounded-2xl bg-white border border-august-border p-1 flex items-center justify-center shadow-sm overflow-hidden shrink-0">
-                <img src="media/images/heart-on-a-scale-logo.jpg" alt="Hearts on A Scale logo" class="w-full h-full object-contain rounded-xl" />
+                <img src="media/images/heart-on-a-scale-logo.jpg" alt="Heart on a Scale logo" class="w-full h-full object-contain rounded-xl" />
               </div>
               <div>
-                <span class="text-lg font-serif font-bold text-august-dark tracking-tight block leading-none">Hearts on A Scale</span>
+                <span class="text-lg font-serif font-bold text-august-dark tracking-tight block leading-none">Heart on a Scale</span>
                 <span class="text-[10px] uppercase tracking-widest text-august-warmGray font-bold">Mattress Scale RPM</span>
               </div>
             </div>
             <div class="w-11 h-11 rounded-2xl bg-august-ivory border border-august-border p-1 overflow-hidden shadow-xs" title="Your Care Mascot">
-              <img src="media/images/mascot.jpg" alt="Hearts on A Scale Mascot" class="w-full h-full object-contain rounded-xl" />
+              <img src="media/images/mascot.jpg" alt="Heart on a Scale Mascot" class="w-full h-full object-contain rounded-xl" />
             </div>
           </div>
 
@@ -248,7 +248,7 @@ export class AuthComponent {
     this.activeTab() === 'login' ? this.loginRole() : this.signupRole()
   );
 
-  loginEmail = 'robert.davis@patient.heartsonascale.health';
+  loginEmail = 'robert.davis@patient.heartonascale.health';
   loginPassword = '••••••••••••';
 
   signupFirstName = '';
@@ -261,8 +261,8 @@ export class AuthComponent {
     this.loginRole.set(role);
     this.loginEmail =
       role === 'patient'
-        ? this.care.patient().email || 'robert.davis@patient.heartsonascale.health'
-        : 'dr.sarah.miller@cardiology.heartsonascale.health';
+        ? this.care.patient().email || 'robert.davis@patient.heartonascale.health'
+        : 'dr.sarah.miller@cardiology.heartonascale.health';
   }
 
   submitLogin(): void {
@@ -290,7 +290,7 @@ export class AuthComponent {
       lastName: last,
       role,
       dob: this.signupDob,
-      email: this.signupEmail.trim() || `${first.toLowerCase()}.${last.toLowerCase()}@heartsonascale.health`
+      email: this.signupEmail.trim() || `${first.toLowerCase()}.${last.toLowerCase()}@heartonascale.health`
     });
     this.router.navigateByUrl(role === 'prescriber' ? '/prescriber' : '/home');
   }

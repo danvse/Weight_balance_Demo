@@ -19,7 +19,7 @@ import { CareStateService } from '../../../core/services/care-state.service';
               ? 'w-14 h-14 rounded-2xl bg-white border-2 border-amber-400 shadow-xl overflow-hidden shrink-0 hover:scale-105 active:scale-95 transition p-1'
               : 'w-14 h-14 rounded-2xl bg-white border-2 border-august-forest/30 shadow-xl overflow-hidden shrink-0 hover:scale-105 active:scale-95 transition p-1'"
         >
-          <img src="media/images/mascot.jpg" alt="Hearts on A Scale Mascot" class="w-full h-full object-contain rounded-xl" />
+          <img src="media/images/mascot.jpg" alt="Heart on a Scale Mascot" class="w-full h-full object-contain rounded-xl" />
         </button>
 
         <!-- Speech Bubble -->

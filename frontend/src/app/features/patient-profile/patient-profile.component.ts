@@ -77,14 +77,10 @@ import { CustomIconComponent } from '../../shared/components/custom-icon/custom-
                 <input [(ngModel)]="startWeightInput" name="profStart" type="number" step="0.1" required class="w-full bg-august-ivory border border-august-border rounded-xl px-4 py-2.5 text-sm text-august-dark font-bold" />
               </div>
               <div>
-                <label class="block text-august-warmGray font-bold mb-1">Target Dry Weight ({{ care.weightUnit() }})</label>
-                <input [(ngModel)]="goalWeightInput" name="profGoal" type="number" step="0.1" required class="w-full bg-august-ivory border border-august-border rounded-xl px-4 py-2.5 text-sm text-indigo-700 font-bold" />
+                <label class="block text-august-warmGray font-bold mb-1">Baseline Weight ({{ care.weightUnit() }})</label>
+                <input [(ngModel)]="baselineInput" name="profBase" type="number" step="0.1" required class="w-full bg-august-ivory border border-august-border rounded-xl px-4 py-2.5 text-sm text-indigo-700 font-bold" />
               </div>
-              <div>
-                <label class="block text-august-warmGray font-bold mb-1">Dry Baseline Weight ({{ care.weightUnit() }})</label>
-                <input [(ngModel)]="baselineInput" name="profBase" type="number" step="0.1" required class="w-full bg-august-ivory border border-august-border rounded-xl px-4 py-2.5 text-sm text-august-dark font-bold" />
-              </div>
-              <div>
+              <div class="sm:col-span-2">
                 <label class="block text-august-warmGray font-bold mb-1">Daily Fluid Limit (oz)</label>
                 <input [(ngModel)]="fluidLimitOz" name="profFluid" type="number" min="16" max="128" required class="w-full bg-august-ivory border border-august-border rounded-xl px-4 py-2.5 text-sm text-august-dark font-bold" />
               </div>
@@ -193,7 +189,6 @@ export class PatientProfileComponent {
   heightFeet = Math.floor(this.care.patient().heightInches / 12);
   heightRemainderInches = this.care.patient().heightInches % 12;
   startWeightInput = this.care.convertWeight(this.care.patient().startWeightLbs);
-  goalWeightInput = this.care.convertWeight(this.care.patient().goalWeightLbs);
   baselineInput = this.care.convertWeight(this.care.patient().baselineWeight);
   fluidLimitOz = this.care.patient().fluidLimitOz;
   lastVisitDate = this.care.patient().lastVisitDate;
@@ -214,7 +209,6 @@ export class PatientProfileComponent {
       this.heightFeet = Math.floor(p.heightInches / 12);
       this.heightRemainderInches = p.heightInches % 12;
       this.startWeightInput = this.care.convertWeight(p.startWeightLbs);
-      this.goalWeightInput = this.care.convertWeight(p.goalWeightLbs);
       this.baselineInput = this.care.convertWeight(p.baselineWeight);
       this.fluidLimitOz = p.fluidLimitOz;
       this.lastVisitDate = p.lastVisitDate;
@@ -225,7 +219,6 @@ export class PatientProfileComponent {
   saveProfile(): void {
     const base = this.care.toLbs(Number(this.baselineInput));
     const start = this.care.toLbs(Number(this.startWeightInput));
-    const goal = this.care.toLbs(Number(this.goalWeightInput));
     const totalInches = Number(this.heightFeet) * 12 + Number(this.heightRemainderInches);
 
     if (
@@ -236,18 +229,10 @@ export class PatientProfileComponent {
       Number.isNaN(start) ||
       start < 50 ||
       start > 500 ||
-      Number.isNaN(goal) ||
-      goal < 50 ||
-      goal > 500 ||
       totalInches < 48 ||
       totalInches > 96
     ) {
       this.care.showToast('Please enter a valid name, height (4–8 ft), and weights (50–500 lbs).', 'alert');
-      return;
-    }
-
-    if (goal > start) {
-      this.care.showToast('Target weight cannot exceed starting weight.', 'alert');
       return;
     }
 
@@ -256,7 +241,6 @@ export class PatientProfileComponent {
       dob: this.dob,
       heightInches: totalInches,
       startWeightLbs: Number(start.toFixed(1)),
-      goalWeightLbs: Number(goal.toFixed(1)),
       baselineWeight: Number(base.toFixed(1)),
       fluidLimitOz: Math.max(16, Math.min(128, Number(this.fluidLimitOz) || 50)),
       lastVisitDate: this.lastVisitDate,

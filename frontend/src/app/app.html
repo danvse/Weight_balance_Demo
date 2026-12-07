@@ -46,7 +46,7 @@
       </div>
 
       <!-- Center Hardware Status Pill -->
-      <div class="hidden xl:flex items-center gap-2 px-4 py-2 rounded-full bg-august-ivory border border-august-border text-xs text-august-dark font-medium">
+      <div class="hidden 2xl:flex items-center gap-2 px-4 py-2 rounded-full bg-august-ivory border border-august-border text-xs text-august-dark font-medium">
         <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
         <app-icon name="mattressScale" iconClass="w-4 h-4 text-august-forest" />
         <span>Mattress Sensor Online ({{ care.patient().serialNumber }})</span>
@@ -134,7 +134,7 @@
     }
 
     <!-- Main Workspace -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6 has-mobile-nav">
+    <main class="flex-1 max-w-[1720px] w-full mx-auto p-4 sm:p-6 lg:px-10 lg:py-8 space-y-6 has-mobile-nav">
       @if (care.userRole() === 'patient') {
         <!-- Patient Banner + Desktop 3-Page Navigation -->
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl border border-august-border shadow-sm">

@@ -1,4 +1,16 @@
 /* Hearts on A Scale Angular RPM Design System */
+@media (min-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1366px) {
+  html {
+    font-size: 18px;
+  }
+}
+
 body {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
   background-color: #F8F7F2;
